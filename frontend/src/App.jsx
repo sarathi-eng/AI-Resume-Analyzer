@@ -67,7 +67,7 @@ export default function App() {
   return (
     <div className="page">
       <header className="header">
-        <div className="brand">AI Resume Mentor</div>
+        <div className="brand">AI Resume Analyzer</div>
         <div className="subtitle">Upload your resume, paste a job description, and get actionable improvements.</div>
       </header>
 
