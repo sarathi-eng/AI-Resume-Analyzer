@@ -1,25 +1,19 @@
-# AI Resume Mentor
+# AI Resume Analyzer
 
-Web app that analyzes a PDF resume against a job description and returns:
+A web app that analyzes your PDF resume compared to a job description.
 
-- Matching score (0–100)
-- Missing skills
-- Suggested resume improvements
+**Features:**
+- Scores your resume match
+- Lists missing skills
+- Suggests improvements
 
-No user data is stored permanently: the backend processes the uploaded PDF in a temporary file and deletes it immediately after extraction.
+**Tech:** FastAPI (Python), React (Vite), OpenAI or OpenRouter API
 
-## Tech
+**No data stored.** Your uploads are processed and deleted right away.
 
-- Backend: FastAPI (Python)
-- Frontend: React (Vite)
-- LLM: OpenAI-compatible Chat Completions API (bring your own key)
+## Quick Start
 
----
-
-## 1) Backend setup (FastAPI)
-
-From the repo root:
-
+### Backend
 ```bash
 cd backend
 python -m venv .venv
@@ -27,31 +21,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
-
-Edit `backend/.env`:
-
-- Set one of: `LLM_API_KEY` (OpenAI/OpenAI-compatible) OR `HF_TOKEN` (Hugging Face)
-- `LLM_MODEL` (optional)
-- `LLM_BASE_URL` (optional; defaults to OpenAI)
-- `HF_BASE_URL` (optional; defaults to Hugging Face Router)
-- `FRONTEND_ORIGIN` (optional; defaults to `http://localhost:5173`)
-
-Run:
+- Set your API key: in `backend/.env`, add either `LLM_API_KEY` (for OpenAI or OpenRouter) or `HF_TOKEN` (for Hugging Face).
+- To use OpenRouter, use your OpenRouter API key for `LLM_API_KEY`, and set `LLM_BASE_URL` to `https://openrouter.ai/api/v1`.
 
 ```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn app.main:app --reload
 ```
 
-Health check:
-
-- http://localhost:8000/health
-
----
-
-## 2) Frontend setup (React)
-
-In a new terminal from the repo root:
-
+### Frontend
 ```bash
 cd frontend
 npm install
@@ -59,14 +36,5 @@ cp .env.example .env
 npm run dev
 ```
 
-Open:
-
-- http://localhost:5173
-
----
-
-## Notes
-
-- The backend does not create a database and does not keep uploads.
-- For best results, use a strong model and include detailed job requirements.
-
+Backend runs at http://localhost:8000  
+Frontend runs at http://localhost:5173
