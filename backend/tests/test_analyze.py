@@ -13,6 +13,7 @@ def test_coerce_int_0_100_bounds_and_rounding():
 
 def test_analyze_resume_maps_response_types(monkeypatch):
     async def fake_chat_json(*, system: str, user: str):
+        assert "expert career coach and recruiter" in system
         assert "RESUME_TEXT:" in user
         assert "JOB_DESCRIPTION:" in user
         return {
