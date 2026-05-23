@@ -27,6 +27,10 @@ export default function App() {
   const [error, setError] = useState('')
   const [result, setResult] = useState(null)
 
+  const apiAuthToken = useMemo(() => {
+    return import.meta.env.VITE_API_AUTH_TOKEN || ''
+  }, [])
+
   async function onSubmit(e) {
     e.preventDefault()
     setError('')
@@ -47,8 +51,14 @@ export default function App() {
 
     setLoading(true)
     try {
+      const headers = {}
+      if (apiAuthToken) {
+        headers['Authorization'] = `Bearer ${apiAuthToken}`
+      }
+
       const resp = await fetch(`${apiBaseUrl}/api/analyze`, {
         method: 'POST',
+        headers,
         body: form
       })
 

@@ -10,3 +10,4 @@ frontend/dist/
 # Local environment secrets
 backend/.env
 frontend/.env
+node_modules/
