@@ -7,25 +7,23 @@ A web app that analyzes your PDF resume compared to a job description.
 - Lists missing skills
 - Suggests improvements
 
-**Tech:** FastAPI (Python), React (Vite), OpenAI or OpenRouter API
+**Tech:** Node.js (Express), React (Vite), Puter.js AI API
 
 **No data stored.** Your uploads are processed and deleted right away.
 
 ## Quick Start
 
-### Backend
+### Backend (Node.js)
 ```bash
-cd backend
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+cd backend_node
+npm install
 cp .env.example .env
 ```
-- Set your API key: in `backend/.env`, add either `LLM_API_KEY` (for OpenAI or OpenRouter) or `HF_TOKEN` (for Hugging Face).
-- To use OpenRouter, use your OpenRouter API key for `LLM_API_KEY`, and set `LLM_BASE_URL` to `https://openrouter.ai/api/v1`.
+- Obtain your Puter auth token and add it to `backend_node/.env` as `PUTER_AUTH_TOKEN`.
+- (Optional) Set `API_AUTH_TOKEN` in `backend_node/.env` to secure the endpoint.
 
 ```bash
-uvicorn app.main:app --reload
+npm run dev
 ```
 
 ### Frontend
@@ -33,6 +31,10 @@ uvicorn app.main:app --reload
 cd frontend
 npm install
 cp .env.example .env
+```
+- If you secured your backend with `API_AUTH_TOKEN`, set `VITE_API_AUTH_TOKEN` in `frontend/.env`.
+
+```bash
 npm run dev
 ```
 
